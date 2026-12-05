@@ -1,4 +1,2 @@
-app/  
-build/  
-.DS_Store  
-Thumbs.db 
+config.local.js 
+encode.html 

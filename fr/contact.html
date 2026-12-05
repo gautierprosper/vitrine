@@ -217,7 +217,7 @@ form.addEventListener('submit', async function(e) {
 
 <script>
 
-let _k1 = "QVEuQWI4Uk42TFVSazJaUUNTZHBFSl9xMG80d1NqNHN0TDNNUVVxNDJJTWtkcEItQXpadVE=";
+let _k1 = window.MA_CLE_PLANNINTIME || "";
 let _e = "Y29udGFjdEBwbGFubmludGltZS5jb20=";
 let CLE_API_GEMINI = "";
 try{ CLE_API_GEMINI = atob(_k1); }catch(e){}
@@ -341,12 +341,6 @@ async function envoyerIA(){
     }
     throw new Error("Gemini vide");
   } catch(e){
-    try {
-      let res2 = await fetch("https://text.pollinations.ai/" + encodeURIComponent(promptSysteme));
-      let txt2 = await res2.text();
-      document.getElementById('typing')?.remove();
-      if(txt2 && txt2.length > 2){ ajouterMsg('msg-bot', txt2); return; }
-    } catch(e2){}
     document.getElementById('typing')?.remove();
     ajouterMsg('msg-bot', "Je suis l'IA de PlannInTime 🤖 Je peux t'expliquer PLANNINTIME : planning, tâches d'équipe, suivi en temps réel et FORUM intégré. C'est 100% gratuit. Tu veux que je te présente une fonction en particulier ?");
   }
