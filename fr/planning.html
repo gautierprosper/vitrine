@@ -103,5 +103,210 @@ footer a{color:#2563eb;text-decoration:none;font-weight:600;margin:0 8px}
 <a href="https://www.youtube.com/@legestionnaireprofessionne9699" target="_blank" rel="noopener" style="color:#FF0000">▶️ YouTube</a> |
 <a href="mailto:contact@plannintime.com" style="color:#0f172a">📧 Contact</a>
 </footer>
+
+<style>
+#chat-btn{position:fixed;bottom:20px;right:20px;background:#0A66C2;color:#fff;border:none;padding:15px 22px;border-radius:50px;cursor:pointer;z-index:9999;font-weight:bold;box-shadow:0 4px 15px rgba(0,0,0,.3);font-family:Arial}
+#chat-box{display:none;position:fixed;bottom:80px;right:20px;width:360px;max-width:94%;background:#fff;border-radius:18px;box-shadow:0 0 30px rgba(0,0,0,.25);z-index:9999;overflow:hidden;font-family:Arial}
+#chat-head{background:linear-gradient(90deg,#0A66C2,#7B2FF7);color:#fff;padding:12px 15px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+#lang-select{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:4px 8px;font-size:12px;outline:none;cursor:pointer}
+#lang-select option{color:#000}
+#chat-close{background:rgba(255,255,255,.25);color:#fff;border:none;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;font-weight:bold;line-height:1}
+#chat-close:hover{background:rgba(255,255,255,.45)}
+#chat-body{padding:12px;height:320px;overflow-y:auto;font-size:14px}
+.msg-bot{background:#eef4ff;padding:10px 12px;border-radius:12px;margin:8px 0;line-height:1.4}
+.msg-user{background:#0A66C2;color:#fff;padding:10px 12px;border-radius:12px;margin:8px 0;text-align:right;line-height:1.4}
+.msg-typing{color:#888;font-size:12px;font-style:italic;margin:5px 0}
+#chat-input{display:flex;border-top:1px solid #ddd}
+#chat-input input{flex:1;padding:12px;border:none;outline:none;font-size:14px}
+#chat-input button{background:#7B2FF7;color:#fff;border:none;padding:12px 15px;cursor:pointer;font-size:16px}
+.wa-btn{display:block;text-align:center;background:#25D366;color:#fff!important;padding:12px;border-radius:10px;margin:10px 0;text-decoration:none;font-weight:bold;cursor:pointer}
+</style>
+
+<button id="chat-btn" onclick="toggleChat()">🤖 Discuter avec l'IA</button>
+
+<div id="chat-box">
+  <div id="chat-head">
+    <span>✨ IA PLANNINTIME</span>
+    <div style="display:flex;gap:6px;align-items:center">
+      <select id="lang-select" onchange="changerLangueManuelle(this.value)">
+        <option value="auto">🌍 Auto</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="pt">🇵🇹 Português</option>
+        <option value="hi">🇮🇳 हिन्दी</option>
+        <option value="zh">🇨🇳 中文</option>
+        <option value="ar">🇸🇦 العربية</option>
+      </select>
+      <button id="chat-close" onclick="toggleChat()" title="Fermer">✕</button>
+    </div>
+  </div>
+  <div id="chat-body">
+    <div class="msg-bot" id="msg-accueil">Bonjour ! 👋 Je suis l'IA de <b>PlannIntime</b>. Écris-moi dans ta langue, je te réponds dans ta langue.</div>
+  </div>
+  <div id="chat-input">
+    <input id="userText" placeholder="Écris dans ta langue..." onkeypress="if(event.key==='Enter') envoyerIA()">
+    <button onclick="envoyerIA()">➤</button>
+  </div>
+</div>
+
+<script>
+
+let _k1 = "QVEuQWI4Uk42SnZ4UkNkY2tMUXBjOWpCMEcycHVHQUpDRGRqZktUUHNvbjlWTDlqME90cnc=";
+let _w = "MjM3NjUyNDQ4Njk0";
+let CLE_API_GEMINI = atob(_k1);
+let NUMERO_WHATSAPP = atob(_w);
+
+function ouvrirWhatsApp(message){
+  let lien = "https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(message || "Bonjour, je veux en savoir plus sur PLANNINTIME");
+  window.open(lien, "_blank");
+}
+
+function getLangueSysteme(){
+  let nav = (navigator.language || navigator.userLanguage || "fr").toLowerCase();
+  if(nav.startsWith("ar")) return "ar";
+  if(nav.startsWith("zh")) return "zh";
+  if(nav.startsWith("hi")) return "hi";
+  if(nav.startsWith("es")) return "es";
+  if(nav.startsWith("de")) return "de";
+  if(nav.startsWith("pt")) return "pt";
+  if(nav.startsWith("en")) return "en";
+  return "fr";
+}
+
+let langueSysteme = getLangueSysteme();
+let langueForcee = "auto";
+let langueDetectee = langueSysteme;
+
+let nomsLangues = {
+  "en": "anglais", "fr": "français", "es": "espagnol", "de": "allemand",
+  "pt": "portugais", "hi": "hindi", "zh": "chinois", "ar": "arabe"
+};
+
+let textesBoutons = {
+  "fr": { humain: "📲 Parler à un humain", prix: "📲 Recevoir le prix sur WhatsApp", chatBtn: "🤖 Discuter avec l'IA", placeholder: "Écris dans ta langue..." },
+  "en": { humain: "📲 Talk to a human", prix: "📲 Get price on WhatsApp", chatBtn: "🤖 Chat with AI", placeholder: "Write in your language..." },
+  "es": { humain: "📲 Hablar con un humano", prix: "📲 Recibir precio en WhatsApp", chatBtn: "🤖 Hablar con la IA", placeholder: "Escribe en tu idioma..." },
+  "de": { humain: "📲 Mit einem Menschen sprechen", prix: "📲 Preis auf WhatsApp erhalten", chatBtn: "🤖 Mit KI chatten", placeholder: "Schreibe in deiner Sprache..." },
+  "pt": { humain: "📲 Falar com um humano", prix: "📲 Receber preço no WhatsApp", chatBtn: "🤖 Conversar com a IA", placeholder: "Escreva no seu idioma..." },
+  "hi": { humain: "📲 किसी इंसान से बात करें", prix: "📲 WhatsApp पर कीमत पाएं", chatBtn: "🤖 AI से चैट करें", placeholder: "अपनी भाषा में लिखें..." },
+  "zh": { humain: "📲 与人工客服交谈", prix: "📲 在 WhatsApp 上获取价格", chatBtn: "🤖 与AI聊天", placeholder: "用你的语言写..." },
+  "ar": { humain: "📲 التحدث مع إنسان", prix: "📲 احصل على السعر على واتساب", chatBtn: "🤖 تحدث مع الذكاء الاصطناعي", placeholder: "اكتب بلغتك..." }
+};
+
+let textesAccueil = {
+  "fr": "Bonjour ! 👋 Je suis l'IA de <b>PlannIntime</b>. Je te réponds dans ta langue.",
+  "en": "Hello ! 👋 I am the AI of <b>PlannIntime</b>. I answer you in your language.",
+  "es": "¡Hola ! 👋 Soy la IA de <b>PlannIntime</b>. Te respondo en tu idioma.",
+  "de": "Hallo ! 👋 Ich bin die KI von <b>PlannIntime</b>. Ich antworte dir in deiner Sprache.",
+  "pt": "Olá ! 👋 Sou a IA do <b>PlannIntime</b>. Respondo no seu idioma.",
+  "hi": "नमस्ते ! 👋 मैं <b>PlannIntime</b> की AI हूँ। मैं आपकी भाषा में जवाब देता हूँ।",
+  "zh": "你好！👋 我是 <b>PlannIntime</b> 的AI。我用你的语言回答你。",
+  "ar": "مرحبا ! 👋 أنا ذكاء اصطناعي <b>PlannIntime</b>. أجيبك بلغتك."
+};
+
+window.addEventListener('DOMContentLoaded', function(){
+  let txt = textesBoutons[langueSysteme] || textesBoutons["fr"];
+  document.getElementById('chat-btn').innerText = txt.chatBtn;
+  document.getElementById('userText').placeholder = txt.placeholder;
+  document.getElementById('msg-accueil').innerHTML = textesAccueil[langueSysteme] || textesAccueil["fr"];
+  document.getElementById('lang-select').value = langueSysteme;
+  langueForcee = langueSysteme;
+  langueDetectee = langueSysteme;
+});
+
+function toggleChat(){
+  let b = document.getElementById('chat-box');
+  b.style.display = b.style.display=='block'?'none':'block';
+}
+
+function changerLangueManuelle(code){
+  langueForcee = code;
+  if(code !== "auto"){
+    langueDetectee = code;
+    let body = document.getElementById('chat-body');
+    let msgs = {
+      "fr": "Parfait, je parle français maintenant. Pose-moi ta question !",
+      "en": "Perfect, I speak English now. Ask me your question!",
+      "es": "Perfecto, ahora hablo español. ¡Hazme tu pregunta!",
+      "de": "Perfekt, ich spreche jetzt Deutsch. Stell mir deine Frage!",
+      "pt": "Perfeito, agora falo português. Faça sua pergunta!",
+      "hi": "बढ़िया, अब मैं हिंदी बोलता हूँ। अपना सवाल पूछें!",
+      "zh": "好的，我现在说中文。请问你的问题！",
+      "ar": "ممتاز، الآن أتحدث العربية. اطرح سؤالك!"
+    };
+    body.innerHTML += '<div class="msg-bot">'+msgs[code]+'</div>';
+    body.scrollTop = body.scrollHeight;
+  }
+}
+
+function detecterLangue(texte){
+  if(langueForcee !== "auto") return langueForcee;
+  if(/[\u0600-\u06FF]/.test(texte)) return "ar";
+  if(/[\u4e00-\u9fff]/.test(texte)) return "zh";
+  if(/[\u0900-\u097F]/.test(texte)) return "hi";
+  let t = texte.toLowerCase();
+  if(/\b(hola|como|cuanto|precio|descargar|gracias|quiero)\b/.test(t)) return "es";
+  if(/\b(hallo|wie|was|preis|danke|bitte|ich will)\b/.test(t)) return "de";
+  if(/\b(ola|como|quanto|preço|baixar|obrigado|quero)\b/.test(t)) return "pt";
+  if(/\b(hello|hi|how|what|price|how much|download|team|help|please|thank)\b/.test(t)) return "en";
+  if(/\b(bonjour|salut|combien|prix|télécharger|merci|comment)\b/.test(t)) return "fr";
+  return langueSysteme;
+}
+
+async function envoyerIA(){
+  let input = document.getElementById('userText');
+  let question = input.value.trim();
+  if(!question) return;
+  let body = document.getElementById('chat-body');
+  body.innerHTML += '<div class="msg-user">'+question+'</div>';
+  input.value = '';
+  langueDetectee = detecterLangue(question);
+  let btnTxt = textesBoutons[langueDetectee] || textesBoutons["fr"];
+  body.innerHTML += '<div class="msg-typing" id="typing">✨ ...</div>';
+  body.scrollTop = body.scrollHeight;
+  let q = question.toLowerCase();
+  if(q.includes('humain') || q.includes('human') || q.includes('humano') || q.includes('mensch') || q.includes('whatsapp') || q.includes('إنسان')){
+    document.getElementById('typing')?.remove();
+    body.innerHTML += '<div class="msg-bot"><a class="wa-btn" onclick="ouvrirWhatsApp(\'Hello, I want to talk to a human about PLANNINTIME\')">'+btnTxt.humain+'</a></div>';
+    body.scrollTop = body.scrollHeight;
+    return;
+  }
+  let promptSysteme = `Tu es l'assistant IA du PlannIntime.
+Tu vends PLANNINTIME : une application pour planifier les journées, assigner des tâches à une équipe, suivre la progression en temps réel, respecter les deadlines, ET avec un FORUM intégré.
+Le FORUM de PLANNINTIME permet à l'équipe de discuter, poser des questions, partager des idées, s'entraider, et rester connectée. C'est comme un groupe WhatsApp mais organisé par projet et par tâche.
+REGLE NUMERO 1 - LANGUE - TRES IMPORTANTE :
+Le client vient d'écrire en langue code : ${langueDetectee} (${nomsLangues[langueDetectee]}).
+Tu DOIS répondre UNIQUEMENT en ${nomsLangues[langueDetectee]}.
+Ne mélange JAMAIS les langues. Reste à 100% dans la langue du client.
+REGLE NUMERO 2 - PAYS :
+Ne parle JAMAIS du pays, de la ville, ou de la localisation de l'entreprise, sauf si le client te le demande explicitement.
+Ton but : répondre court, amical, avec des emojis, et pousser le client à essayer PLANNINTIME ou demander une démo sur WhatsApp.
+REGLE PRIX - TRES IMPORTANTE : PLANNINTIME est 100% GRATUITE jusqu'à nouvel ordre. Dis-le clairement à chaque fois qu'on te parle du prix, du coût, de l'abonnement, ou du paiement.
+Ne dis JAMAIS que les offres sont payantes ou adaptées. C'est GRATUIT.
+Ne dis jamais que tu es Gemini ou Google. Tu es le robot de PLANNINTIME.
+Question du client en ${nomsLangues[langueDetectee]} : ${question}`;
+  try {
+    let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": CLE_API_GEMINI },
+      body: JSON.stringify({ contents: [{ parts: [{ text: promptSysteme }] }] })
+    });
+    let data = await res.json();
+    let reponseIA = data.candidates[0].content.parts[0].text;
+    document.getElementById('typing')?.remove();
+    body.innerHTML += '<div class="msg-bot">'+reponseIA+'</div>';
+    if(reponseIA.toLowerCase().includes('prix') || reponseIA.toLowerCase().includes('price') || reponseIA.toLowerCase().includes('precio') || reponseIA.toLowerCase().includes('preço') || reponseIA.toLowerCase().includes('preis') || reponseIA.toLowerCase().includes('whatsapp') || reponseIA.includes('السعر') || reponseIA.includes('价格') || reponseIA.includes('कीमत')){
+      body.innerHTML += '<div class="msg-bot"><a class="wa-btn" onclick="ouvrirWhatsApp(\'Bonjour, je veux le prix de PLANNINTIME\')">'+btnTxt.prix+'</a></div>';
+    }
+    body.scrollTop = body.scrollHeight;
+  } catch(e){
+    document.getElementById('typing')?.remove();
+    body.innerHTML += '<div class="msg-bot">Oups... / Oops...<a class="wa-btn" onclick="ouvrirWhatsApp(\'Bonjour\')">📲 WhatsApp</a></div>';
+  }
+}
+</script>
+
 </body>
 </html>
