@@ -300,8 +300,7 @@ try {
       headers: { "Content-Type": "application/json", "x-goog-api-key": CLE_API_GEMINI },
       body: JSON.stringify({ 
   model: "gemini-3.5-flash-lite", 
-  input: promptSysteme,
-  config: { thinking_config: { thinking_level: "minimal" } }
+  input: promptSysteme
 })
     });
     data = await res.json();
