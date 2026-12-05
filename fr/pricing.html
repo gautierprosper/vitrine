@@ -148,7 +148,7 @@ footer a{color:#2563eb;text-decoration:none;font-weight:600;margin:0 8px}
 #chat-input{display:flex;border-top:1px solid #ddd}
 #chat-input input{flex:1;padding:12px;border:none;outline:none;font-size:14px}
 #chat-input button{background:#7B2FF7;color:#fff;border:none;padding:12px 15px;cursor:pointer;font-size:16px}
-.wa-btn{display:block;text-align:center;background:#25D366;color:#fff!important;padding:12px;border-radius:10px;margin:10px 0;text-decoration:none;font-weight:bold;cursor:pointer}
+.email-btn{display:block;text-align:center;background:#0A66C2;color:#fff!important;padding:12px;border-radius:10px;margin:10px 0;text-decoration:none;font-weight:bold;cursor:pointer}
 </style>
 
 <button id="chat-btn" onclick="toggleChat()">🤖 Discuter avec l'IA</button>
@@ -172,7 +172,7 @@ footer a{color:#2563eb;text-decoration:none;font-weight:600;margin:0 8px}
     </div>
   </div>
   <div id="chat-body">
-    <div class="msg-bot" id="msg-accueil">Bonjour ! 👋 Je suis l'IA de <b>PlannIntime</b>. Écris-moi dans ta langue, je te réponds dans ta langue.</div>
+    <div class="msg-bot" id="msg-accueil">Bonjour ! 👋 Je suis l'IA de <b>PlannInTime</b>. Écris-moi dans ta langue, je te réponds dans ta langue.</div>
   </div>
   <div id="chat-input">
     <input id="userText" placeholder="Écris dans ta langue..." onkeypress="if(event.key==='Enter') envoyerIA()">
@@ -181,15 +181,15 @@ footer a{color:#2563eb;text-decoration:none;font-weight:600;margin:0 8px}
 </div>
 
 <script>
-
+// === CLES MASQUEES ===
 let _k1 = "QVEuQWI4Uk42SnZ4UkNkY2tMUXBjOWpCMEcycHVHQUpDRGRqZktUUHNvbjlWTDlqME90cnc=";
-let _w = "MjM3NjUyNDQ4Njk0";
+let _e = "Y29udGFjdEBwbGFubmludGltZS5jb20=";
 let CLE_API_GEMINI = atob(_k1);
-let NUMERO_WHATSAPP = atob(_w);
+let EMAIL_CONTACT = atob(_e); // contact@plannintime.com masqué
 
-function ouvrirWhatsApp(message){
-  let lien = "https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(message || "Bonjour, je veux en savoir plus sur PLANNINTIME");
-  window.open(lien, "_blank");
+function ouvrirEmail(sujet, message){
+  let lien = "mailto:" + EMAIL_CONTACT + "?subject=" + encodeURIComponent(sujet || "Demande PLANNINTIME") + "&body=" + encodeURIComponent(message || "Bonjour, je veux en savoir plus sur PLANNINTIME");
+  window.location.href = lien;
 }
 
 function getLangueSysteme(){
@@ -214,25 +214,25 @@ let nomsLangues = {
 };
 
 let textesBoutons = {
-  "fr": { humain: "📲 Parler à un humain", prix: "📲 Recevoir le prix sur WhatsApp", chatBtn: "🤖 Discuter avec l'IA", placeholder: "Écris dans ta langue..." },
-  "en": { humain: "📲 Talk to a human", prix: "📲 Get price on WhatsApp", chatBtn: "🤖 Chat with AI", placeholder: "Write in your language..." },
-  "es": { humain: "📲 Hablar con un humano", prix: "📲 Recibir precio en WhatsApp", chatBtn: "🤖 Hablar con la IA", placeholder: "Escribe en tu idioma..." },
-  "de": { humain: "📲 Mit einem Menschen sprechen", prix: "📲 Preis auf WhatsApp erhalten", chatBtn: "🤖 Mit KI chatten", placeholder: "Schreibe in deiner Sprache..." },
-  "pt": { humain: "📲 Falar com um humano", prix: "📲 Receber preço no WhatsApp", chatBtn: "🤖 Conversar com a IA", placeholder: "Escreva no seu idioma..." },
-  "hi": { humain: "📲 किसी इंसान से बात करें", prix: "📲 WhatsApp पर कीमत पाएं", chatBtn: "🤖 AI से चैट करें", placeholder: "अपनी भाषा में लिखें..." },
-  "zh": { humain: "📲 与人工客服交谈", prix: "📲 在 WhatsApp 上获取价格", chatBtn: "🤖 与AI聊天", placeholder: "用你的语言写..." },
-  "ar": { humain: "📲 التحدث مع إنسان", prix: "📲 احصل على السعر على واتساب", chatBtn: "🤖 تحدث مع الذكاء الاصطناعي", placeholder: "اكتب بلغتك..." }
+  "fr": { humain: "📧 Parler à un humain par email", prix: "📧 Recevoir le prix par email", chatBtn: "🤖 Discuter avec l'IA", placeholder: "Écris dans ta langue..." },
+  "en": { humain: "📧 Talk to a human by email", prix: "📧 Get price by email", chatBtn: "🤖 Chat with AI", placeholder: "Write in your language..." },
+  "es": { humain: "📧 Hablar con un humano por email", prix: "📧 Recibir precio por email", chatBtn: "🤖 Hablar con la IA", placeholder: "Escribe en tu idioma..." },
+  "de": { humain: "📧 Mit einem Menschen per E-Mail sprechen", prix: "📧 Preis per E-Mail erhalten", chatBtn: "🤖 Mit KI chatten", placeholder: "Schreibe in deiner Sprache..." },
+  "pt": { humain: "📧 Falar com um humano por email", prix: "📧 Receber preço por email", chatBtn: "🤖 Conversar com a IA", placeholder: "Escreva no seu idioma..." },
+  "hi": { humain: "📧 ईमेल से किसी इंसान से बात करें", prix: "📧 ईमेल पर कीमत पाएं", chatBtn: "🤖 AI से चैट करें", placeholder: "अपनी भाषा में लिखें..." },
+  "zh": { humain: "📧 通过电子邮件与人工交谈", prix: "📧 通过电子邮件获取价格", chatBtn: "🤖 与AI聊天", placeholder: "用你的语言写..." },
+  "ar": { humain: "📧 التحدث مع إنسان عبر البريد", prix: "📧 احصل على السعر عبر البريد", chatBtn: "🤖 تحدث مع الذكاء الاصطناعي", placeholder: "اكتب بلغتك..." }
 };
 
 let textesAccueil = {
-  "fr": "Bonjour ! 👋 Je suis l'IA de <b>PlannIntime</b>. Je te réponds dans ta langue.",
-  "en": "Hello ! 👋 I am the AI of <b>PlannIntime</b>. I answer you in your language.",
-  "es": "¡Hola ! 👋 Soy la IA de <b>PlannIntime</b>. Te respondo en tu idioma.",
-  "de": "Hallo ! 👋 Ich bin die KI von <b>PlannIntime</b>. Ich antworte dir in deiner Sprache.",
-  "pt": "Olá ! 👋 Sou a IA do <b>PlannIntime</b>. Respondo no seu idioma.",
-  "hi": "नमस्ते ! 👋 मैं <b>PlannIntime</b> की AI हूँ। मैं आपकी भाषा में जवाब देता हूँ।",
-  "zh": "你好！👋 我是 <b>PlannIntime</b> 的AI。我用你的语言回答你。",
-  "ar": "مرحبا ! 👋 أنا ذكاء اصطناعي <b>PlannIntime</b>. أجيبك بلغتك."
+  "fr": "Bonjour ! 👋 Je suis l'IA de <b>PlannInTime</b>. Je te réponds dans ta langue.",
+  "en": "Hello ! 👋 I am the AI of <b>PlannInTime</b>. I answer you in your language.",
+  "es": "¡Hola ! 👋 Soy la IA de <b>PlannInTime</b>. Te respondo en tu idioma.",
+  "de": "Hallo ! 👋 Ich bin die KI von <b>PlannInTime</b>. Ich antworte dir in deiner Sprache.",
+  "pt": "Olá ! 👋 Sou a IA do <b>PlannInTime</b>. Respondo no seu idioma.",
+  "hi": "नमस्ते ! 👋 मैं <b>PlannInTime</b> की AI हूँ। मैं आपकी भाषा में जवाब देता हूँ।",
+  "zh": "你好！👋 我是 <b>PlannInTime</b> 的AI。我用你的语言回答你。",
+  "ar": "مرحبا ! 👋 أنا ذكاء اصطناعي <b>PlannInTime</b>. أجيبك بلغتك."
 };
 
 window.addEventListener('DOMContentLoaded', function(){
@@ -295,44 +295,56 @@ async function envoyerIA(){
   let btnTxt = textesBoutons[langueDetectee] || textesBoutons["fr"];
   body.innerHTML += '<div class="msg-typing" id="typing">✨ ...</div>';
   body.scrollTop = body.scrollHeight;
+
   let q = question.toLowerCase();
-  if(q.includes('humain') || q.includes('human') || q.includes('humano') || q.includes('mensch') || q.includes('whatsapp') || q.includes('إنسان')){
+  if(q.includes('humain') || q.includes('human') || q.includes('humano') || q.includes('mensch') || q.includes('email') || q.includes('mail') || q.includes('contact') || q.includes('إنسان') || q.includes('بريد')){
     document.getElementById('typing')?.remove();
-    body.innerHTML += '<div class="msg-bot"><a class="wa-btn" onclick="ouvrirWhatsApp(\'Hello, I want to talk to a human about PLANNINTIME\')">'+btnTxt.humain+'</a></div>';
+    body.innerHTML += '<div class="msg-bot"><a class="email-btn" onclick="ouvrirEmail(\'Je veux parler à un humain - PLANNINTIME\', \'Bonjour, je veux parler à un humain au sujet de PLANNINTIME\')">'+btnTxt.humain+'</a></div>';
     body.scrollTop = body.scrollHeight;
     return;
   }
-  let promptSysteme = `Tu es l'assistant IA du PlannIntime.
-Tu vends PLANNINTIME : une application pour planifier les journées, assigner des tâches à une équipe, suivre la progression en temps réel, respecter les deadlines, ET avec un FORUM intégré.
-Le FORUM de PLANNINTIME permet à l'équipe de discuter, poser des questions, partager des idées, s'entraider, et rester connectée. C'est comme un groupe WhatsApp mais organisé par projet et par tâche.
-REGLE NUMERO 1 - LANGUE - TRES IMPORTANTE :
-Le client vient d'écrire en langue code : ${langueDetectee} (${nomsLangues[langueDetectee]}).
-Tu DOIS répondre UNIQUEMENT en ${nomsLangues[langueDetectee]}.
-Ne mélange JAMAIS les langues. Reste à 100% dans la langue du client.
-REGLE NUMERO 2 - PAYS :
-Ne parle JAMAIS du pays, de la ville, ou de la localisation de l'entreprise, sauf si le client te le demande explicitement.
-Ton but : répondre court, amical, avec des emojis, et pousser le client à essayer PLANNINTIME ou demander une démo sur WhatsApp.
-REGLE PRIX - TRES IMPORTANTE : PLANNINTIME est 100% GRATUITE jusqu'à nouvel ordre. Dis-le clairement à chaque fois qu'on te parle du prix, du coût, de l'abonnement, ou du paiement.
-Ne dis JAMAIS que les offres sont payantes ou adaptées. C'est GRATUIT.
-Ne dis jamais que tu es Gemini ou Google. Tu es le robot de PLANNINTIME.
-Question du client en ${nomsLangues[langueDetectee]} : ${question}`;
+
+  function reponseSecours(){
+    let txt = {
+      "fr": "Bonne nouvelle, PLANNINTIME est 100% GRATUITE pour le moment ! 🎉 C'est une appli pour planifier ta journée, assigner des tâches à ton équipe, suivre la progression en temps réel et discuter dans le FORUM intégré. Tu veux que je t'envoie la démo par email ?",
+      "en": "Good news, PLANNINTIME is 100% FREE for now! 🎉 It's an app to plan your day, assign tasks to your team, track progress in real time and chat in the integrated FORUM. Do you want me to send you the demo by email?",
+      "es": "¡Buena noticia, PLANNINTIME es 100% GRATIS por ahora! 🎉 Es una app para planificar tu día, asignar tareas a tu equipo y hablar en el FORO integrado. ¿Quieres que te envíe la demo por email?",
+      "de": "Gute Nachricht, PLANNINTIME ist im Moment 100% KOSTENLOS! 🎉 App zum Planen, Aufgaben zuweisen und im integrierten FORUM chatten. Soll ich dir die Demo per E-Mail schicken?",
+      "pt": "Boa notícia, PLANNINTIME é 100% GRÁTIS por enquanto! 🎉 App para planejar seu dia, atribuir tarefas e conversar no FÓRUM integrado. Quer que eu envie a demonstração por email?",
+      "hi": "अच्छी खबर, PLANNINTIME अभी 100% मुफ़्त है! 🎉 दिन की योजना बनाएं, टीम को कार्य सौंपें और FORUM में चैट करें। क्या मैं आपको ईमेल पर डेमो भेजूँ?",
+      "zh": "好消息，PLANNINTIME 目前 100% 免费！🎉 规划你的一天、分配任务、在内置论坛聊天。要我通过电子邮件给你发演示吗？",
+      "ar": "خبر سار، PLANNINTIME مجاني 100% حالياً! 🎉 تطبيق لتخطيط يومك وتعيين المهام والدردشة في المنتدى المدمج. هل تريد أن أرسل لك العرض عبر البريد؟"
+    };
+    return txt[langueDetectee] || txt["fr"];
+  }
+
+  let promptSysteme = `Tu es l'assistant IA de PlannInTime. Tu vends PLANNINTIME : appli pour planifier les journées, assigner des tâches, suivre la progression, respecter les deadlines, ET avec un FORUM intégré. Le FORUM permet à l'équipe de discuter, poser des questions, partager des idées, s'entraider. Réponds UNIQUEMENT en ${nomsLangues[langueDetectee]}. Ne parle JAMAIS du pays. PLANNINTIME est 100% GRATUITE. Pour contacter un humain, dis d'envoyer un email à contact@plannintime.com. Ne dis jamais que tu es Gemini ou Google. Question : ${question}`;
+
   try {
-    let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent`, {
+    let url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${CLE_API_GEMINI}`;
+    let res = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": CLE_API_GEMINI },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ contents: [{ parts: [{ text: promptSysteme }] }] })
     });
     let data = await res.json();
-    let reponseIA = data.candidates[0].content.parts[0].text;
     document.getElementById('typing')?.remove();
-    body.innerHTML += '<div class="msg-bot">'+reponseIA+'</div>';
-    if(reponseIA.toLowerCase().includes('prix') || reponseIA.toLowerCase().includes('price') || reponseIA.toLowerCase().includes('precio') || reponseIA.toLowerCase().includes('preço') || reponseIA.toLowerCase().includes('preis') || reponseIA.toLowerCase().includes('whatsapp') || reponseIA.includes('السعر') || reponseIA.includes('价格') || reponseIA.includes('कीमत')){
-      body.innerHTML += '<div class="msg-bot"><a class="wa-btn" onclick="ouvrirWhatsApp(\'Bonjour, je veux le prix de PLANNINTIME\')">'+btnTxt.prix+'</a></div>';
+    if(data.error){
+      body.innerHTML += '<div class="msg-bot">'+reponseSecours()+'</div>';
+      body.innerHTML += '<div class="msg-bot"><a class="email-btn" onclick="ouvrirEmail(\'Je veux la démo de PLANNINTIME\', \'Bonjour, je veux la démo de PLANNINTIME\')">'+btnTxt.prix+'</a></div>';
+    } else {
+      let reponseIA = data.candidates[0].content.parts[0].text;
+      body.innerHTML += '<div class="msg-bot">'+reponseIA+'</div>';
+      if(reponseIA.toLowerCase().includes('prix') || reponseIA.toLowerCase().includes('price') || reponseIA.toLowerCase().includes('email') || reponseIA.toLowerCase().includes('mail')){
+        body.innerHTML += '<div class="msg-bot"><a class="email-btn" onclick="ouvrirEmail(\'Je veux le prix de PLANNINTIME\', \'Bonjour, je veux le prix de PLANNINTIME\')">'+btnTxt.prix+'</a></div>';
+      }
     }
     body.scrollTop = body.scrollHeight;
   } catch(e){
     document.getElementById('typing')?.remove();
-    body.innerHTML += '<div class="msg-bot">Oups... / Oops...<a class="wa-btn" onclick="ouvrirWhatsApp(\'Bonjour\')">📲 WhatsApp</a></div>';
+    body.innerHTML += '<div class="msg-bot">'+reponseSecours()+'</div>';
+    body.innerHTML += '<div class="msg-bot"><a class="email-btn" onclick="ouvrirEmail(\'Bonjour\', \'Bonjour\')">📧 Email</a></div>';
+    body.scrollTop = body.scrollHeight;
   }
 }
 </script>
