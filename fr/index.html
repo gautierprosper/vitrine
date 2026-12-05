@@ -24,6 +24,7 @@
 <meta name="twitter:title" content="PlannInTime - Logiciel Planning Chantier Gratuit">
 <meta name="twitter:description" content="Assignez, suivez et évaluez vos tâches avec notifications automatiques avant chaque échéance.">
 <meta name="twitter:image" content="https://plannintime.com/images/og-app-fr1-1200x630.jpg">
+<script src="config.js"></script>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -322,16 +323,54 @@ async function envoyerIA(){
   body.innerHTML += '<div class="msg-typing" id="typing">✨ ...</div>';
   body.scrollTop = body.scrollHeight;
   let promptSysteme = `Tu t'appelles PlannInTime IA, l'assistante virtuelle de PlannInTime. Tu n'es pas Gemini, pas Google, pas Meta AI. Tu vends PLANNINTIME : application pour planifier les journées, assigner des tâches à une équipe, suivre la progression en temps réel, respecter les deadlines, ET avec un FORUM intégré où l'équipe discute, pose des questions, partage des idées, s'entraide, organisée par projet et par tâche. Tu DOIS répondre UNIQUEMENT en ${nomsLangues[langueDetectee]}. Ne mélange jamais les langues. Ne parle JAMAIS du pays ou de la ville de l'entreprise sauf si on te le demande. PLANNINTIME est 100% GRATUITE jusqu'à nouvel ordre, dis-le à chaque fois qu'on parle de prix. Pour parler à un humain, dis d'envoyer un email à contact@plannintime.com. Réponds court, amical, avec des emojis, 2-3 phrases max, comme une vraie conversation. Question du client : ${question}`;
-  try {
-    let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`, {
+try {
+    let reponseIA = "";
+    let data = null;
+
+    // 1er essai : Interactions API - nouveau système
+    let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/interactions`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": CLE_API_GEMINI },
-      body: JSON.stringify({ contents: [{ parts: [{ text: promptSysteme }] }] })
+      body: JSON.stringify({ model: "gemini-3.8-flash", input: promptSysteme })
     });
-    let data = await res.json();
-    if(data.candidates && data.candidates[0]){
+    data = await res.json();
+    console.log("ESSAI 1 Interactions:", res.status, data);
+    if(data.output_text) reponseIA = data.output_text;
+    if(!reponseIA && data.steps){
+      for(let s of data.steps){
+        if(s.type === "model_output" && s.content){
+          for(let c of s.content){ if(c.text) reponseIA += c.text; }
+        }
+      }
+    }
+
+    // 2ème essai : si 503, on retombe sur generateContent avec le même modèle
+    if(!reponseIA){
+      console.log("Interactions 503, je passe sur generateContent...");
+      let res2 = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": CLE_API_GEMINI },
+        body: JSON.stringify({ contents: [{ parts: [{ text: promptSysteme }] }] })
+      });
+      let data2 = await res2.json();
+      console.log("ESSAI 2 generateContent 3.8:", res2.status, data2);
+      if(data2.candidates && data2.candidates[0]) reponseIA = data2.candidates[0].content.parts[0].text;
+    }
+
+    // 3ème essai : modèle le plus léger, celui qui passe toujours en gratuit
+    if(!reponseIA){
+      let res3 = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": CLE_API_GEMINI },
+        body: JSON.stringify({ contents: [{ parts: [{ text: promptSysteme }] }] })
+      });
+      let data3 = await res3.json();
+      console.log("ESSAI 3 generateContent 3.5-lite:", res3.status, data3);
+      if(data3.candidates && data3.candidates[0]) reponseIA = data3.candidates[0].content.parts[0].text;
+    }
+
+    if(reponseIA){
       document.getElementById('typing')?.remove();
-      let reponseIA = data.candidates[0].content.parts[0].text;
       ajouterMsg('msg-bot', reponseIA);
       if(reponseIA.toLowerCase().includes('prix') || reponseIA.toLowerCase().includes('price') || reponseIA.toLowerCase().includes('email')){
         body.innerHTML += '<div class="msg-bot"><a class="email-btn" onclick="ouvrirEmail(\'Je veux PLANNINTIME\', \'Bonjour, je veux PLANNINTIME\')">'+btnTxt.prix+'</a><span class="msg-time">'+heureEnvoi()+'</span></div>';
