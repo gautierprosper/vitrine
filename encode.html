@@ -1,0 +1,14 @@
+<h3>Encoder ma clé PlannInTime</h3>
+<input id="cle" placeholder="ta clé" style="width:90%;padding:10px">
+<br><br>
+<button onclick="encoder()" style="padding:10px;background:#0A66C2;color:#fff;border:none">Encoder</button>
+<br><br>
+<textarea id="resultat" style="width:90%;height:80px" placeholder="Résultat à copier dans _k1"></textarea>
+
+<script>
+function encoder(){
+  let cle = document.getElementById('cle').value.trim();
+  document.getElementById('resultat').value = btoa(cle);
+  alert("Copié ! Colle ce résultat dans _k1");
+}
+</script>
