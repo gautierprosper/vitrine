@@ -202,7 +202,7 @@ Créer une application, ce n'est pas suffisant. Il faut que les gens sachent l'u
 <a href="mailto:contact@plannintime.com">📧 Contact</a>
 </footer>
 
- <style>
+<style>
 #chat-btn{position:fixed;bottom:20px;right:20px;background:#0A66C2;color:#fff;border:none;padding:12px 20px;border-radius:20px;cursor:pointer;z-index:9999;font-weight:bold;box-shadow:0 4px 15px rgba(0,0,0,.3);font-family:Arial;text-align:center;line-height:1.3}
 #chat-box{display:none;position:fixed;bottom:80px;right:20px;width:360px;max-width:94%;background:#fff;border-radius:18px;box-shadow:0 0 30px rgba(0,0,0,.25);z-index:9999;overflow:hidden;font-family:Arial}
 #chat-head{background:linear-gradient(90deg,#0A66C2,#7B2FF7);color:#fff;padding:12px 15px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
@@ -253,10 +253,19 @@ Créer une application, ce n'est pas suffisant. Il faut que les gens sachent l'u
 
 <script>
 
-let _k1 = window.MA_CLE_PLANNINTIME || "";
+async function getCleGemini(){
+  if(window.MA_CLE_PLANNINTIME){
+    try{ return atob(window.MA_CLE_PLANNINTIME); }catch(e){}
+  }
+  try{
+    let r = await fetch('/config.js');
+    let t = await r.text();
+    let m = t.match(/"([^"]+)"/);
+    if(m) return atob(m[1]);
+  }catch(e){}
+  return "";
+}
 let _e = "Y29udGFjdEBwbGFubmludGltZS5jb20=";
-let CLE_API_GEMINI = "";
-try{ CLE_API_GEMINI = atob(_k1); }catch(e){}
 let EMAIL_CONTACT = atob(_e);
 
 function ouvrirEmail(sujet, message){
@@ -287,7 +296,7 @@ function getLangueSysteme(){
 let langueSysteme = getLangueSysteme();
 let langueForcee = "auto";
 let langueDetectee = langueSysteme;
-let nomsLangues = {"en":"anglais","fr":"français","es":"espagnol","de":"allemand","pt":"portugais","hi":"hindi","zh":"chinois","ar":"arabe"};
+let nomsLangues = {"en":"English","fr":"French","es":"Spanish","de":"German","pt":"Portuguese","hi":"Hindi","zh":"Chinese","ar":"Arabic"};
 let textesBoutons = {
   "fr": { humain: "📧 Parler à un humain par email", prix: "📧 Recevoir le prix par email", chatBtn: "🤖 Discuter avec l'IA", placeholder: "Écris dans ta langue..." },
   "en": { humain: "📧 Talk to a human by email", prix: "📧 Get price by email", chatBtn: "🤖 Chat with AI", placeholder: "Write in your language..." },
@@ -299,7 +308,6 @@ let textesBoutons = {
   "ar": { humain: "📧 التحدث مع إنسان عبر البريد", prix: "📧 احصل على السعر عبر البريد", chatBtn: "🤖 تحدث مع الذكاء الاصطناعي", placeholder: "اكتب بلغتك..." }
 };
 
-// --- 1. Noms aléatoires ---
 const NOMS_IA = [
   { nom: "Léa", emoji: "🌸" },
   { nom: "Emma", emoji: "✨" },
@@ -309,7 +317,6 @@ const NOMS_IA = [
 ];
 const IA_CHOISIE = NOMS_IA[Math.floor(Math.random() * NOMS_IA.length)];
 
-// --- 2. UN SEUL textesAccueil ---
 let textesAccueil = {
   "fr": "Bonjour ! 👋 Je suis <b>" + IA_CHOISIE.nom + "</b> " + IA_CHOISIE.emoji + ", ton assistante PlannInTime. Comment puis-je t'aider ?",
   "en": "Hello ! 👋 I am <b>" + IA_CHOISIE.nom + "</b> " + IA_CHOISIE.emoji + ", your PlannInTime assistant. How can I help you?",
@@ -326,16 +333,14 @@ window.addEventListener('DOMContentLoaded', function(){
   document.querySelector('#chat-head span').innerText = IA_CHOISIE.emoji + " " + IA_CHOISIE.nom;
   document.getElementById('userText').placeholder = txt.placeholder;
   document.getElementById('msg-accueil').innerHTML = textesAccueil[langueSysteme] + '<span class="msg-time">'+heureEnvoi()+'</span>';
-  document.getElementById('lang-select').value = langueSysteme;
-  langueForcee = langueSysteme; langueDetectee = langueSysteme;
+  document.getElementById('lang-select').value = "auto";
+  langueForcee = "auto"; langueDetectee = langueSysteme;
 });
 
 function toggleChat(){
   let b = document.getElementById('chat-box');
   let estOuvert = b.style.display == 'block';
   b.style.display = estOuvert ? 'none' : 'block';
-  
-  // Au 1er clic, le bouton devient le prénom
   if(!estOuvert){
     document.getElementById('chat-btn').innerHTML = IA_CHOISIE.emoji + " " + IA_CHOISIE.nom;
   }
@@ -377,63 +382,31 @@ async function envoyerIA(){
   }
   body.innerHTML += '<div class="msg-typing" id="typing">✨ ...</div>';
   body.scrollTop = body.scrollHeight;
+
+  let CLE_API_GEMINI = await getCleGemini();
+
   let promptSysteme = `Tu t'appelles ${IA_CHOISIE.nom}, l'assistante virtuelle de PlannInTime. Tu n'es pas Gemini, pas Google, pas Meta AI. Tu vends PLANNINTIME : application pour planifier les journées, assigner des tâches à une équipe, suivre la progression en temps réel, respecter les deadlines, ET avec un FORUM intégré où l'équipe discute, pose des questions, partage des idées, s'entraide, organisée par projet et par tâche. Tu DOIS répondre UNIQUEMENT en ${nomsLangues[langueDetectee]}. Ne mélange jamais les langues. Ne parle JAMAIS du pays ou de la ville de l'entreprise sauf si on te le demande. PLANNINTIME est 100% GRATUITE jusqu'à nouvel ordre, dis-le à chaque fois qu'on parle de prix. Pour parler à un humain, dis d'envoyer un email à contact@plannintime.com. Réponds court, amical, avec des emojis, 2-3 phrases max, comme une vraie conversation. Question du client : ${question}`;
-try {
+
+  try {
+    let modeles = ["gemini-3.8-flash", "gemini-3-flash", "gemini-2.5-flash"];
     let reponseIA = "";
     let data = null;
-
-    // 1er essai : Interactions API - nouveau système
-    let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/interactions`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": CLE_API_GEMINI },
-      body: JSON.stringify({ 
-  model: "gemini-3.5-flash-lite", 
-  input: promptSysteme
-})
-    });
-    data = await res.json();
-    console.log("ESSAI 1 Interactions:", res.status, data);
-    if(data.output_text) reponseIA = data.output_text;
-    if(!reponseIA && data.steps){
-      for(let s of data.steps){
-        if(s.type === "model_output" && s.content){
-          for(let c of s.content){ if(c.text) reponseIA += c.text; }
-        }
+    for(let modele of modeles){
+      let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent?key=${CLE_API_GEMINI}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: promptSysteme }] }] })
+      });
+      data = await res.json();
+      console.log("GEMINI " + modele + ":", res.status);
+      if(data.candidates && data.candidates[0]){
+        reponseIA = data.candidates[0].content.parts[0].text;
+        break;
       }
     }
-
-    // 2ème essai : si 503, on retombe sur generateContent avec le même modèle
-    if(!reponseIA){
-      console.log("Interactions 503, je passe sur generateContent...");
-      let res2 = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": CLE_API_GEMINI },
-        body: JSON.stringify({ contents: [{ parts: [{ text: promptSysteme }] }] })
-      });
-      let data2 = await res2.json();
-      console.log("ESSAI 2 generateContent 3.8:", res2.status, data2);
-      if(data2.candidates && data2.candidates[0]) reponseIA = data2.candidates[0].content.parts[0].text;
-    }
-
-    // 3ème essai : modèle le plus léger, celui qui passe toujours en gratuit
-    if(!reponseIA){
-      let res3 = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": CLE_API_GEMINI },
-        body: JSON.stringify({ contents: [{ parts: [{ text: promptSysteme }] }] })
-      });
-      let data3 = await res3.json();
-      console.log("ESSAI 3 generateContent 3.5-lite:", res3.status, data3);
-      if(data3.candidates && data3.candidates[0]) reponseIA = data3.candidates[0].content.parts[0].text;
-    }
-
     if(reponseIA){
       document.getElementById('typing')?.remove();
       ajouterMsg('msg-bot', reponseIA);
-      if(reponseIA.toLowerCase().includes('prix') || reponseIA.toLowerCase().includes('price') || reponseIA.toLowerCase().includes('email')){
-        body.innerHTML += '<div class="msg-bot"><a class="email-btn" onclick="ouvrirEmail(\'Je veux PLANNINTIME\', \'Bonjour, je veux PLANNINTIME\')">'+btnTxt.prix+'</a><span class="msg-time">'+heureEnvoi()+'</span></div>';
-        body.scrollTop = body.scrollHeight;
-      }
       return;
     }
     throw new Error("Gemini vide");
