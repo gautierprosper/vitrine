@@ -389,12 +389,21 @@ async function envoyerIA(){
     let reponseIA = "";
     if(data.candidates && data.candidates[0]) reponseIA = data.candidates[0].content.parts[0].text;
 
+
+
     if(reponseIA){
       document.getElementById('typing')?.remove();
       ajouterMsg('msg-bot', reponseIA);
       return;
     }
-    throw new Error("Gemini vide");
+    // DEBUG : on affiche la vraie erreur de Google dans le chat
+    document.getElementById('typing')?.remove();
+    let msgErreur = data && data.error ? data.error.message : "Erreur inconnue";
+    let codeErreur = data && data.error ? data.error.status : "";
+    ajouterMsg('msg-bot', "⚠️ DEBUG - Google dit : " + codeErreur + " - " + msgErreur + " | Clé utilisée : " + (CLE_API_GEMINI ? CLE_API_GEMINI.slice(0,4) + "..." : "VIDE"));
+    return;
+
+
   } catch(e){
     document.getElementById('typing')?.remove();
     ajouterMsg('msg-bot', "I am " + IA_CHOISIE.nom + " " + IA_CHOISIE.emoji + " from PlannInTime. I can explain PLANNINTIME to you: planning, team tasks, real-time tracking and integrated FORUM. It's 100% free. Do you want me to show you a specific feature?");
