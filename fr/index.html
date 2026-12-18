@@ -128,13 +128,14 @@ footer{padding:30px 5%;text-align:center;color:#475569;font-size:14px;border-top
 </nav>
 </header>
 <main>
-<!-- HERO FINAL : TEXTE A GAUCHE + IMAGE A DROITE -->
+<!-- HERO FINAL + CARTE KANBAN HORLOGE -->
 <section style="position:relative;overflow:hidden;background:#EEF0FF;padding:80px 5% 110px;font-family:Inter,system-ui">
 
   <!-- Formes décoratives -->
   <div style="position:absolute;top:30px;right:8%;width:42px;height:42px;background:#FF8A00;border-radius:50%"></div>
   <div style="position:absolute;top:60px;left:-25px;width:90px;height:90px;border:16px solid #6D5DF6;border-radius:50%"></div>
   <div style="position:absolute;bottom:100px;left:34%;width:18px;height:18px;background:#FF3B5C;border-radius:50%"></div>
+
 
   <!-- Vague blanche en bas -->
   <div style="position:absolute;bottom:-1px;left:0;width:100%;height:110px;background:#fff;border-radius:50% 50% 0 0 / 100% 100% 0 0"></div>
@@ -149,7 +150,7 @@ footer{padding:30px 5%;text-align:center;color:#475569;font-size:14px;border-top
     <div style="display:flex;gap:6px"><span style="flex:1;height:8px;background:#cbd5e1;border-radius:4px"></span><span style="flex:1;height:8px;background:#cbd5e1;border-radius:4px"></span><span style="flex:1;height:8px;background:#cbd5e1;border-radius:4px"></span></div>
   </div>
 
-  <!-- 👇 2 COLONNES : TEXTE A GAUCHE / IMAGE A DROITE 👇 -->
+  <!-- 2 COLONNES : TEXTE A GAUCHE / IMAGE A DROITE -->
   <div style="position:relative;max-width:1150px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:40px">
 
     <!-- COLONNE GAUCHE : TEXTE -->
@@ -163,13 +164,45 @@ footer{padding:30px 5%;text-align:center;color:#475569;font-size:14px;border-top
       <p style="font-size:13px;color:#64748b;margin:14px 0 0">✓ Sans carte bancaire · ✓ En 2 minutes · ✓ Support en français</p>
     </div>
 
-    <!-- COLONNE DROITE : IMAGE -->
-    <div style="flex:0 0 380px;text-align:right">
+    <!-- COLONNE DROITE : IMAGE + CARTE KANBAN -->
+    <div style="flex:0 0 380px;text-align:right;position:relative">
       <img src="/images/hero-fr.webp" alt="Logiciel planning chantier" width="380" height="563" fetchpriority="high" decoding="async" style="width:380px;max-width:100%;height:auto;border-radius:18px;box-shadow:0 25px 50px rgba(0,0,0,.18);border:6px solid #fff;transform:rotate(2deg)">
+
+      <!-- 👇 CARTE KANBAN + HORLOGE AU SURVOL 👇 -->
+      <div class="kanban-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="background:#fee2e2;color:#dc2626;font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px">🔴 EN RETARD</span>
+          <span style="font-size:12px;color:#94a3b8;font-weight:600">#Tâche 12</span>
+        </div>
+        <h3 style="font-size:18px;margin:12px 0 4px;color:#1e293b">Coulage dalle R+1</h3>
+        <p style="font-size:13px;color:#64748b;margin:0 0 12px">Responsable : Chef coffreur • Chantier A</p>
+        <div style="height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden"><div style="width:65%;height:100%;background:linear-gradient(90deg,#f59e0b,#ef4444);border-radius:99px"></div></div>
+        <p style="font-size:12px;color:#475569;margin:8px 0 0">Avancement : 65% — Il reste 2 jours</p>
+
+        <!-- HORLOGE CACHÉE -->
+        <div class="kanban-clock-box">
+          <div class="clock">
+            <div class="clock-center"></div>
+            <div class="clock-hand hour"></div>
+            <div class="clock-hand minute"></div>
+            <div class="clock-12">12</div>
+            <div class="clock-6">6</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:2px;font-size:12px;color:#334155;text-align:left">
+            <strong style="font-size:13px;color:#0f172a">Évolution du délai</strong>
+            <span>🟢 J-3 : Tâche créée</span>
+            <span>🟡 J-1 : Rappel envoyé</span>
+            <span>🔴 H-2 : Retard confirmé +2j</span>
+            <b style="color:#dc2626;margin-top:4px">⏰ -48h 00m 00s</b>
+          </div>
+        </div>
+        <p class="kanban-hint">👆 Passe le curseur dessus pour voir l'horloge</p>
+      </div>
+      <!-- 👆 FIN CARTE KANBAN 👆 -->
+
     </div>
 
   </div>
-  <!-- 👆 FIN 2 COLONNES 👆 -->
 
   <!-- BLOC GUIDE EN DESSOUS -->
   <div style="position:relative;max-width:1150px;margin:35px auto 0">
@@ -187,28 +220,73 @@ footer{padding:30px 5%;text-align:center;color:#475569;font-size:14px;border-top
 </section>
 
 <style>
+/* CARTE KANBAN */
+.kanban-card{
+  position:absolute;left:-90px;bottom:30px;width:300px;background:#fff;border-radius:16px;padding:18px;
+  box-shadow:0 20px 40px rgba(0,0,0,.18);text-align:left;
+  font-family:Inter,system-ui;cursor:pointer;transition:.3s;z-index:5;
+}
+.kanban-card:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 30px 50px rgba(0,0,0,.22)}
+.kanban-hint{font-size:11px;color:#94a3b8;text-align:center;margin:12px 0 0}
+/* HORLOGE CACHÉE */
+.kanban-clock-box{display:flex;gap:14px;align-items:center;max-height:0;opacity:0;overflow:hidden;transition:.4s;margin-top:0}
+.kanban-card:hover .kanban-clock-box{max-height:150px;opacity:1;margin-top:14px}
+.kanban-card:hover .kanban-hint{opacity:0}
+/* L'HORLOGE */
+.clock{flex:0 0 70px;width:70px;height:70px;border:3px solid #1e293b;border-radius:50%;position:relative;background:#f8fafc;flex-shrink:0}
+.clock-center{position:absolute;top:50%;left:50%;width:7px;height:7px;background:#ef4444;border-radius:50%;transform:translate(-50%,-50%);z-index:3}
+.clock-hand{position:absolute;left:50%;top:50%;transform-origin:bottom center;background:#1e293b;border-radius:3px}
+.clock-hand.hour{width:4px;height:18px;margin-left:-2px;margin-top:-18px}
+.clock-hand.minute{width:3px;height:26px;margin-left:-1.5px;margin-top:-26px;background:#2563eb}
+.kanban-card:hover .clock-hand.hour{animation:spinH 4s linear infinite}
+.kanban-card:hover .clock-hand.minute{animation:spinM 2s linear infinite}
+@keyframes spinH{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes spinM{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.clock-12,.clock-6{position:absolute;left:50%;transform:translateX(-50%);font-size:9px;font-weight:800;color:#64748b}
+.clock-12{top:3px}.clock-6{bottom:3px}
+
 @media(max-width:800px){
-  /* Cacher la carte flottante sur mobile */
-  section div[style*="position:absolute;left:2%"]{display:none}
-  /* Sur mobile : texte en haut, image en dessous, centrée */
+  /* Sur mobile : carte sous l'image, centrée, pas à cheval */
+  .kanban-card{position:relative !important;left:auto !important;bottom:auto !important;margin:18px auto 0;width:100%;max-width:340px}
   div[style*="display:flex;align-items:center;justify-content:space-between;gap:40px"]{flex-direction:column !important;text-align:center !important}
   div[style*="flex:1;min-width:280px"]{text-align:center !important}
   div[style*="flex:0 0 380px"]{flex:none !important;text-align:center !important}
 }
 </style>
-<!-- FIN HERO FINAL -->
+<!-- FIN HERO FINAL + KANBAN -->
 
+<!-- LOGO WALL AVEC LOGO 2ER -->
+<section style="background:#fff;padding:28px 0 35px;text-align:center;font-family:Inter,system-ui;overflow:hidden">
+  <p style="font-size:13px;letter-spacing:1px;font-weight:700;color:#94a3b8;text-transform:uppercase;margin:0 0 18px">Trusted by 20,000+ teams • Ils nous font confiance</p>
+  <div class="logo-wall">
+    <div class="logo-wall__track">
+
+      <!-- GROUPE 1 -->
+      <div class="logo-wall__group">
+        <span style="display:flex;align-items:center;gap:6px;white-space:nowrap"><img src="/images/logo-2ER.png" alt="2ER" style="height:32px;width:auto"><span style="font-size:22px;font-weight:900;color:#0f172a;letter-spacing:-.5px;white-space:nowrap"> </span></span><span>🏗️ BTP PRO</span><span>🏠 MAISONS LUMIÈRE</span><span>🚧 CHANTIER+</span><span>🏢 GROUPE BÂTIR</span><span>🔨 ARTISANS RÉUNIS</span><span>🏗️ SOGEA BTP</span><span>🏡 RÉNOVA 237</span><span>🏗️ CAMEROUN BÂTIMENT</span>
+      </div>
+
+      <!-- GROUPE 2 - EXACTEMENT LA MÊME CHOSE -->
+      <div class="logo-wall__group">
+        <span style="display:flex;align-items:center;gap:6px;white-space:nowrap"><img src="/images/logo-2ER.png" alt="2ER" style="height:32px;width:auto"><span style="font-size:22px;font-weight:900;color:#0f172a;letter-spacing:-.5px;white-space:nowrap"> </span></span><span>🏗️ BTP PRO</span><span>🏠 MAISONS LUMIÈRE</span><span>🚧 CHANTIER+</span><span>🏢 GROUPE BÂTIR</span><span>🔨 ARTISANS RÉUNIS</span><span>🏗️ SOGEA BTP</span><span>🏡 RÉNOVA 237</span><span>🏗️ CAMEROUN BÂTIMENT</span>
+      </div>
+
+    </div>
   </div>
 </section>
 
 <style>
-@media(max-width:800px){
-  section div[style*="position:absolute;left:6%"],
-  section div[style*="position:absolute;right:7%"],
-  section div[style*="position:absolute;right:6%;bottom"]{display:none}
-}
+.logo-wall{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.logo-wall__track{display:flex;width:max-content;animation:logoScroll 30s linear infinite}
+.logo-wall:hover .logo-wall__track{animation-play-state:paused}
+.logo-wall__group{display:flex;align-items:center;gap:55px;padding-right:55px}
+.logo-wall__group span{font-size:20px;font-weight:800;color:#94a3b8;white-space:nowrap}
+.logo-wall__group img{filter:grayscale(1);opacity:.65;transition:.2s}
+.logo-wall__group img:hover{filter:grayscale(0);opacity:1}
+@keyframes logoScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px){.logo-wall__group{gap:32px;padding-right:32px}.logo-wall__group span{font-size:16px}.logo-wall__group img{height:26px !important}}
 </style>
-<!-- FIN HERO COMPLET -->
+<!-- FIN LOGO WALL -->
 
 <section class="features">
 <div class="card"><span class="icon">📋</span><h3 style="font-size:20px;margin:0 0 10px">Assignation simple</h3><p>Assignez une tâche en 2 clics, définissez l'échéance et le responsable.</p></div>
