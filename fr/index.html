@@ -128,7 +128,7 @@ footer{padding:30px 5%;text-align:center;color:#475569;font-size:14px;border-top
 </nav>
 </header>
 <main>
-<!-- HERO FINAL + CARTE KANBAN HORLOGE -->
+<!-- HERO FINAL : KANBAN A GAUCHE, IMAGE A DROITE SEULE -->
 <section style="position:relative;overflow:hidden;background:#EEF0FF;padding:80px 5% 110px;font-family:Inter,system-ui">
 
   <!-- Formes décoratives -->
@@ -136,24 +136,13 @@ footer{padding:30px 5%;text-align:center;color:#475569;font-size:14px;border-top
   <div style="position:absolute;top:60px;left:-25px;width:90px;height:90px;border:16px solid #6D5DF6;border-radius:50%"></div>
   <div style="position:absolute;bottom:100px;left:34%;width:18px;height:18px;background:#FF3B5C;border-radius:50%"></div>
 
-
   <!-- Vague blanche en bas -->
   <div style="position:absolute;bottom:-1px;left:0;width:100%;height:110px;background:#fff;border-radius:50% 50% 0 0 / 100% 100% 0 0"></div>
 
-  <!-- Carte flottante GAUCHE - je la garde, elle ne gêne pas -->
-  <div style="position:absolute;left:2%;top:110px;width:200px;background:#fff;border-radius:14px;padding:14px;box-shadow:0 20px 40px rgba(0,0,0,.12);transform:rotate(-6deg);text-align:left">
-    <div style="display:flex;gap:8px;align-items:center"><img src="/favicon1.png" width="26" height="26" style="border-radius:50%">
-    <div style="height:10px;background:#1e293b;width:70%;border-radius:5px"></div></div>
-    <div style="height:8px;background:#22c55e;width:35%;border-radius:4px;margin-top:12px"></div>
-    <div style="height:8px;background:#e2e8f0;width:70%;border-radius:4px;margin-top:8px"></div>
-    <div style="color:#FF3B5C;font-size:20px;margin:6px 0">📈 ↗️</div>
-    <div style="display:flex;gap:6px"><span style="flex:1;height:8px;background:#cbd5e1;border-radius:4px"></span><span style="flex:1;height:8px;background:#cbd5e1;border-radius:4px"></span><span style="flex:1;height:8px;background:#cbd5e1;border-radius:4px"></span></div>
-  </div>
+  <!-- 2 COLONNES : TEXTE + KANBAN A GAUCHE / IMAGE A DROITE -->
+  <div style="position:relative;max-width:1150px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:40px">
 
-  <!-- 2 COLONNES : TEXTE A GAUCHE / IMAGE A DROITE -->
-  <div style="position:relative;max-width:1150px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:40px">
-
-    <!-- COLONNE GAUCHE : TEXTE -->
+    <!-- COLONNE GAUCHE : TEXTE + KANBAN -->
     <div style="flex:1;min-width:280px;text-align:left">
       <span style="display:inline-block;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:#334155;box-shadow:0 5px 15px rgba(0,0,0,.06)">✨ Nouveau : Export PDF A3 paysage</span>
       <h1 style="font-size:48px;line-height:1.1;color:#1e293b;margin:20px 0 0">Logiciel Planning Chantier Gratuit qui fait respecter les délais
@@ -162,13 +151,8 @@ footer{padding:30px 5%;text-align:center;color:#475569;font-size:14px;border-top
       <p style="font-size:19px;color:#475569;margin:22px 0 28px">Assignez vos tâches en 2 clics, suivez la progression en temps réel et recevez des notifications automatiques avant chaque échéance.</p>
       <a href="https://app.plannintime.com" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:14px 28px;border-radius:12px;text-decoration:none;font-weight:700;display:inline-block">Commencer gratuitement →</a>
       <p style="font-size:13px;color:#64748b;margin:14px 0 0">✓ Sans carte bancaire · ✓ En 2 minutes · ✓ Support en français</p>
-    </div>
 
-    <!-- COLONNE DROITE : IMAGE + CARTE KANBAN -->
-    <div style="flex:0 0 380px;text-align:right;position:relative">
-      <img src="/images/hero-fr.webp" alt="Logiciel planning chantier" width="380" height="563" fetchpriority="high" decoding="async" style="width:380px;max-width:100%;height:auto;border-radius:18px;box-shadow:0 25px 50px rgba(0,0,0,.18);border:6px solid #fff;transform:rotate(2deg)">
-
-      <!-- 👇 CARTE KANBAN + HORLOGE AU SURVOL 👇 -->
+      <!-- 👇 CARTE KANBAN COLLÉE A GAUCHE, SOUS LE TEXTE 👇 -->
       <div class="kanban-card">
         <div style="display:flex;justify-content:space-between;align-items:center">
           <span style="background:#fee2e2;color:#dc2626;font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px">🔴 EN RETARD</span>
@@ -178,8 +162,6 @@ footer{padding:30px 5%;text-align:center;color:#475569;font-size:14px;border-top
         <p style="font-size:13px;color:#64748b;margin:0 0 12px">Responsable : Chef coffreur • Chantier A</p>
         <div style="height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden"><div style="width:65%;height:100%;background:linear-gradient(90deg,#f59e0b,#ef4444);border-radius:99px"></div></div>
         <p style="font-size:12px;color:#475569;margin:8px 0 0">Avancement : 65% — Il reste 2 jours</p>
-
-        <!-- HORLOGE CACHÉE -->
         <div class="kanban-clock-box">
           <div class="clock">
             <div class="clock-center"></div>
@@ -199,7 +181,11 @@ footer{padding:30px 5%;text-align:center;color:#475569;font-size:14px;border-top
         <p class="kanban-hint">👆 Passe le curseur dessus pour voir l'horloge</p>
       </div>
       <!-- 👆 FIN CARTE KANBAN 👆 -->
+    </div>
 
+    <!-- COLONNE DROITE : IMAGE SEULE, PLUS RIEN DESSUS -->
+    <div style="flex:0 0 380px;text-align:right">
+      <img src="/images/hero-fr.webp" alt="Logiciel planning chantier" width="380" height="563" fetchpriority="high" decoding="async" style="width:380px;max-width:100%;height:auto;border-radius:18px;box-shadow:0 25px 50px rgba(0,0,0,.18);border:6px solid #fff;transform:rotate(2deg)">
     </div>
 
   </div>
@@ -220,19 +206,17 @@ footer{padding:30px 5%;text-align:center;color:#475569;font-size:14px;border-top
 </section>
 
 <style>
-/* CARTE KANBAN */
+/* CARTE KANBAN - COLLÉE A GAUCHE, PLUS EN ABSOLUTE SUR L'IMAGE */
 .kanban-card{
-  position:absolute;left:-90px;bottom:30px;width:300px;background:#fff;border-radius:16px;padding:18px;
+  position:relative;left:0;margin-top:22px;width:100%;max-width:340px;background:#fff;border-radius:16px;padding:18px;
   box-shadow:0 20px 40px rgba(0,0,0,.18);text-align:left;
-  font-family:Inter,system-ui;cursor:pointer;transition:.3s;z-index:5;
+  font-family:Inter,system-ui;cursor:pointer;transition:.3s;
 }
-.kanban-card:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 30px 50px rgba(0,0,0,.22)}
+.kanban-card:hover{transform:translateY(-5px);box-shadow:0 30px 50px rgba(0,0,0,.22)}
 .kanban-hint{font-size:11px;color:#94a3b8;text-align:center;margin:12px 0 0}
-/* HORLOGE CACHÉE */
 .kanban-clock-box{display:flex;gap:14px;align-items:center;max-height:0;opacity:0;overflow:hidden;transition:.4s;margin-top:0}
 .kanban-card:hover .kanban-clock-box{max-height:150px;opacity:1;margin-top:14px}
 .kanban-card:hover .kanban-hint{opacity:0}
-/* L'HORLOGE */
 .clock{flex:0 0 70px;width:70px;height:70px;border:3px solid #1e293b;border-radius:50%;position:relative;background:#f8fafc;flex-shrink:0}
 .clock-center{position:absolute;top:50%;left:50%;width:7px;height:7px;background:#ef4444;border-radius:50%;transform:translate(-50%,-50%);z-index:3}
 .clock-hand{position:absolute;left:50%;top:50%;transform-origin:bottom center;background:#1e293b;border-radius:3px}
@@ -244,33 +228,26 @@ footer{padding:30px 5%;text-align:center;color:#475569;font-size:14px;border-top
 @keyframes spinM{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .clock-12,.clock-6{position:absolute;left:50%;transform:translateX(-50%);font-size:9px;font-weight:800;color:#64748b}
 .clock-12{top:3px}.clock-6{bottom:3px}
-
 @media(max-width:800px){
-  /* Sur mobile : carte sous l'image, centrée, pas à cheval */
-  .kanban-card{position:relative !important;left:auto !important;bottom:auto !important;margin:18px auto 0;width:100%;max-width:340px}
-  div[style*="display:flex;align-items:center;justify-content:space-between;gap:40px"]{flex-direction:column !important;text-align:center !important}
+  .kanban-card{margin:18px auto 0}
+  div[style*="display:flex;align-items:flex-start"]{flex-direction:column !important;text-align:center !important}
   div[style*="flex:1;min-width:280px"]{text-align:center !important}
   div[style*="flex:0 0 380px"]{flex:none !important;text-align:center !important}
 }
 </style>
-<!-- FIN HERO FINAL + KANBAN -->
+<!-- FIN HERO FINAL + KANBAN A GAUCHE -->
 
 <!-- LOGO WALL AVEC LOGO 2ER -->
 <section style="background:#fff;padding:28px 0 35px;text-align:center;font-family:Inter,system-ui;overflow:hidden">
   <p style="font-size:13px;letter-spacing:1px;font-weight:700;color:#94a3b8;text-transform:uppercase;margin:0 0 18px">Trusted by 20,000+ teams • Ils nous font confiance</p>
   <div class="logo-wall">
     <div class="logo-wall__track">
-
-      <!-- GROUPE 1 -->
       <div class="logo-wall__group">
-        <span style="display:flex;align-items:center;gap:6px;white-space:nowrap"><img src="/images/logo-2ER.png" alt="2ER" style="height:32px;width:auto"><span style="font-size:22px;font-weight:900;color:#0f172a;letter-spacing:-.5px;white-space:nowrap"> </span></span><span>🏗️ BTP PRO</span><span>🏠 MAISONS LUMIÈRE</span><span>🚧 CHANTIER+</span><span>🏢 GROUPE BÂTIR</span><span>🔨 ARTISANS RÉUNIS</span><span>🏗️ SOGEA BTP</span><span>🏡 RÉNOVA 237</span><span>🏗️ CAMEROUN BÂTIMENT</span>
+        <span style="display:flex;align-items:center;gap:6px;white-space:nowrap"><img src="/images/logo-2ER.png" alt="2ER" style="height:32px;width:auto"><span style="font-size:22px;font-weight:900;color:#0f172a;letter-spacing:-.5px;white-space:nowrap">2ER</span></span><span>🏗️ BTP PRO</span><span>🏠 MAISONS LUMIÈRE</span><span>🚧 CHANTIER+</span><span>🏢 GROUPE BÂTIR</span><span>🔨 ARTISANS RÉUNIS</span><span>🏗️ SOGEA BTP</span><span>🏡 RÉNOVA 237</span><span>🏗️ CAMEROUN BÂTIMENT</span>
       </div>
-
-      <!-- GROUPE 2 - EXACTEMENT LA MÊME CHOSE -->
-      <div class="logo-wall__group">
-        <span style="display:flex;align-items:center;gap:6px;white-space:nowrap"><img src="/images/logo-2ER.png" alt="2ER" style="height:32px;width:auto"><span style="font-size:22px;font-weight:900;color:#0f172a;letter-spacing:-.5px;white-space:nowrap"> </span></span><span>🏗️ BTP PRO</span><span>🏠 MAISONS LUMIÈRE</span><span>🚧 CHANTIER+</span><span>🏢 GROUPE BÂTIR</span><span>🔨 ARTISANS RÉUNIS</span><span>🏗️ SOGEA BTP</span><span>🏡 RÉNOVA 237</span><span>🏗️ CAMEROUN BÂTIMENT</span>
+      <div class="logo-wall__group" aria-hidden="true">
+        <span style="display:flex;align-items:center;gap:6px;white-space:nowrap"><img src="/images/logo-2ER.png" alt="2ER" style="height:32px;width:auto"><span style="font-size:22px;font-weight:900;color:#0f172a;letter-spacing:-.5px;white-space:nowrap">2ER</span></span><span>🏗️ BTP PRO</span><span>🏠 MAISONS LUMIÈRE</span><span>🚧 CHANTIER+</span><span>🏢 GROUPE BÂTIR</span><span>🔨 ARTISANS RÉUNIS</span><span>🏗️ SOGEA BTP</span><span>🏡 RÉNOVA 237</span><span>🏗️ CAMEROUN BÂTIMENT</span>
       </div>
-
     </div>
   </div>
 </section>
@@ -281,10 +258,8 @@ footer{padding:30px 5%;text-align:center;color:#475569;font-size:14px;border-top
 .logo-wall:hover .logo-wall__track{animation-play-state:paused}
 .logo-wall__group{display:flex;align-items:center;gap:55px;padding-right:55px}
 .logo-wall__group span{font-size:20px;font-weight:800;color:#94a3b8;white-space:nowrap}
-.logo-wall__group img{filter:grayscale(1);opacity:.65;transition:.2s}
-.logo-wall__group img:hover{filter:grayscale(0);opacity:1}
 @keyframes logoScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(max-width:600px){.logo-wall__group{gap:32px;padding-right:32px}.logo-wall__group span{font-size:16px}.logo-wall__group img{height:26px !important}}
+@media(max-width:600px){.logo-wall__group{gap:32px;padding-right:32px}.logo-wall__group span{font-size:16px}}
 </style>
 <!-- FIN LOGO WALL -->
 
