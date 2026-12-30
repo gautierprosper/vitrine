@@ -55,20 +55,28 @@
       "@type":"Organization",
       "@id":"https://plannintime.com/#organization",
       "name":"PlannInTime",
+      "alternateName":["Plannintime","PLANNINTIME"],
       "url":"https://plannintime.com/",
       "logo":"https://plannintime.com/favicon1.png",
-      "email":"contact@plannintime.com"
+      "email":"contact@plannintime.com",
+      "sameAs":[
+        "https://www.facebook.com/share/1CVwcohVgU/",
+        "https://www.youtube.com/@legestionnaireprofessionne9699",
+        "https://github.com/gautierprosper"
+      ]
     },
     {
       "@type":"SoftwareApplication",
       "name":"PlannInTime",
-      "description":"Free construction scheduling software to assign tasks, track deadlines and export A3 Gantt charts. Kanban, Timeline, Calendar with auto-notifications D-3, D-1.",
+      "alternateName":["Plannintime","PLANNINTIME"],
+      "description":"PlannInTime is a free construction scheduling software with Gantt chart, Kanban, Timeline and Calendar views, task assignment, A3 PDF export, and automatic deadline notifications at D-3 and D-1.",
       "url":"https://plannintime.com/",
       "image":"https://plannintime.com/images/og-app1-1200x630.jpg",
       "applicationCategory":"BusinessApplication",
       "operatingSystem":"Web",
       "inLanguage":"en",
       "isAccessibleForFree": true,
+      "publisher":{"@id":"https://plannintime.com/#organization"},
       "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
     }
   ]
@@ -140,7 +148,8 @@ footer{padding:30px 5%;text-align:center;color:#475569;font-size:14px;border-top
 <section class="hero">
 <div>
 <span class="badge">✨ New: A3 landscape PDF export</span>
-<h1>The planning software that enforces deadlines.</h1>
+<h1>PlannInTime: the construction planning software that enforces deadlines.</h1>
+<p class="sub"><strong>PlannInTime is a free construction scheduling software</strong> with Gantt chart, Kanban, Timeline and Calendar views, task assignment, and automatic deadline notifications at D-3 and D-1.</p>
 <p class="sub">Assign your tasks in 2 clicks, track progress in real time and receive automatic notifications before each deadline.</p>
 <a class="btn" href="https://app.plannintime.com" target="_blank" rel="noopener">Start for free →</a>
 <p class="trust">✓ No credit card · ✓ In 1 minute · ✓ English support</p>
@@ -266,6 +275,11 @@ function heureEnvoi(){
   let code = {"fr":"fr-FR","en":"en-GB","es":"es-ES","de":"de-DE","pt":"pt-PT","hi":"hi-IN","zh":"zh-CN","ar":"ar-SA"}[langueDetectee] || "fr-FR";
   return d.toLocaleTimeString(code, {hour:'2-digit', minute:'2-digit'}) + " • " + d.toLocaleDateString(code, {day:'2-digit', month:'short'});
 }
+function echapperHtml(texte){
+  let div = document.createElement('div');
+  div.textContent = texte;
+  return div.innerHTML;
+}
 function ajouterMsg(classe, texte){
   let body = document.getElementById('chat-body');
   body.innerHTML += '<div class="'+classe+'">'+texte+'<span class="msg-time">'+heureEnvoi()+'</span></div>';
@@ -365,7 +379,7 @@ async function envoyerIA(){
   input.value = '';
   langueDetectee = detecterLangue(question);
   let btnTxt = textesBoutons[langueDetectee] || textesBoutons["fr"];
-  ajouterMsg('msg-user', question);
+  ajouterMsg('msg-user', echapperHtml(question));
   let q = question.toLowerCase();
   if(q.includes('humain') || q.includes('human') || q.includes('humano') || q.includes('mensch') || q.includes('email') || q.includes('mail') || q.includes('contact')){
     ajouterMsg('msg-bot', '<a class="email-btn" onclick="ouvrirEmail(\'Je veux parler à un humain - PLANNINTIME\', \'Bonjour, je veux parler à un humain au sujet de PLANNINTIME\')">'+btnTxt.humain+'</a>');
@@ -398,7 +412,7 @@ async function envoyerIA(){
     }
     if(reponseIA){
       document.getElementById('typing')?.remove();
-      ajouterMsg('msg-bot', reponseIA);
+      ajouterMsg('msg-bot', echapperHtml(reponseIA));
       return;
     }
     throw new Error("Gemini vide");
